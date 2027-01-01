@@ -2,7 +2,10 @@ import logging
 
 from langchain_core.tools import tool
 from langchain_community.tools import DuckDuckGoSearchRun
-from langchain_mcp_adapters.client import MultiServerMCPClient
+try: 
+    from langchain_mcp_adapters.client import MultiServerMCPClient
+except ImportError:
+    MultiServiceMPClient = None
 from app.rag.vectorstore import get_retriever
 from ddgs.exceptions import DDGSException
 

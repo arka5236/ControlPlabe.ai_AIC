@@ -4,7 +4,6 @@ graph_nodes.py
 Contains all the synchronous LangGraph nodes and LLM initializations for the PaDIS pipeline.
 """
 
-import os
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
@@ -12,7 +11,7 @@ import asyncio
 import concurrent.futures
 from dotenv import load_dotenv
 
-from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
 
 from app.core.schemas import RiskScores, ActionVerdict, AppContext
@@ -20,24 +19,19 @@ from app.core.policy import PolicyEngine
 from app.checkers.pii_checker import PIIChecker
 
 load_dotenv()
-os.environ['HUGGINGFACEHUB_API_TOKEN'] = os.getenv('huggingface_api_token')
 
 # ==========================================
 # 1. Initialize the LLMs
 # ==========================================
-generator_endpoint = HuggingFaceEndpoint(
-    repo_id="google/gemma-2b-it", 
-    task="text-generation",
+generator_model = ChatGroq(
+    model="openai/gpt-oss-120b",
     temperature=0.7,
 )
-generator_model = ChatHuggingFace(llm=generator_endpoint)
 
-hf_endpoint = HuggingFaceEndpoint(
-    repo_id="google/gemma-4-31B-it", # Or mistral/zephyr if you switched them
-    task="text-generation",
-    temperature=0.1,
+evaluation_model = ChatGroq(
+    model="openai/gpt-oss-20b",
+    temperature=0,
 )
-evaluation_model = ChatHuggingFace(llm=hf_endpoint)
 
 # ==========================================
 # 2. Define the Nodes

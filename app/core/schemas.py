@@ -38,6 +38,10 @@ class ProxyRequest(BaseModel):
         default=AppContext.CUSTOMER_FACING,
         description="Execution profile determining risk tolerance and latency thresholds."
     )
+    enable_web_search: bool = Field(
+        default=True,
+        description="Whether external web search tools and fallback are allowed."
+    )
 
 
 class RiskScores(BaseModel):
@@ -56,6 +60,11 @@ class InspectionVerdict(BaseModel):
     delivered_text: str = Field(..., description="Original, sanitized, or fallback response text.")
     latency_overhead_ms: float = Field(..., description="Inspection latency in milliseconds.")
     escalation_reason: Optional[str] = None
+    retrived_docs :list[str] = []
+    retrieved_docs :list[str] = []
+    tools_used : list[str] = []
+    used_web_search: bool = False
+    kb_is_relevent: bool = False
 
 class FeedbackPayload(BaseModel):
     thread_id : str

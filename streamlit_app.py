@@ -178,10 +178,15 @@
 # import sys
 # from pathlib import Path
 # sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+import os 
 import time
 import uuid
 import streamlit as st
 from langchain_core.messages import HumanMessage, AIMessage
+
+for key in ("HUGGINGFACEHUB_API_TOKEN", "HF_TOKEN"):
+    if key in st.secrets and not os.environ.get(key):
+        os.environ[key] = str(st.secrets[key])
 
 # MUST be the very first Streamlit command
 st.set_page_config(page_title="ControlPanel.ai", page_icon="🛡️", layout="wide")
